@@ -1,0 +1,45 @@
+name: Update Coupang Products
+
+on:
+  schedule:
+    # 하루 4회 KST 자동 실행: 07:35, 11:35, 17:35, 21:35 (UTC 22:35, 02:35, 08:35, 12:35)
+    - cron: "35 22,2,8,12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-coupang-products
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch Coupang Partners popular products
+        env:
+          COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
+          COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
+          COUPANG_SUB_ID: solbz_app
+        run: python scripts/fetch_coupang.py
+
+      - name: Commit updated products.json if changed
+        run: |
+          if git diff --quiet -- data/products.json; then
+            echo "No changes in data/products.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/products.json
+          git commit -m "chore(data): update Coupang products ($(TZ='Asia/Seoul' date '+%Y-%m-%d %H:%M KST'))"
+          git push

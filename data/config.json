@@ -1,0 +1,43 @@
+{
+  "rotation": {
+    "slotSeconds": 20,
+    "coupangSlots": 5,
+    "promoSlots": 1
+  },
+  "apps": {
+    "default": {
+      "name": "솔루션 비제트",
+      "inquiryUrl": "https://solbz.co.kr/#contact",
+      "preferredCategories": ["goldbox", "1016", "1012"],
+      "promoMessages": [
+        {
+          "badge": "광고주 모집",
+          "sub": "솔루션 비제트",
+          "title": "이 자리 광고주 모집 · 문의는 솔루션 비제트"
+        },
+        {
+          "badge": "배너 제휴",
+          "sub": "월정액 고정 노출",
+          "title": "PC 유틸리티 사용자에게 브랜드를 알려보세요"
+        }
+      ]
+    },
+    "ssolview": {
+      "name": "쏠뷰",
+      "inquiryUrl": "https://solbz.co.kr/#contact",
+      "preferredCategories": ["goldbox", "1016", "1021"],
+      "promoMessages": [
+        {
+          "badge": "광고주 모집",
+          "sub": "쏠뷰 · 솔루션 비제트",
+          "title": "이 자리 광고주 모집 · 문의는 솔루션 비제트"
+        },
+        {
+          "badge": "배너 제휴",
+          "sub": "쏠뷰 사용자 노출",
+          "title": "쏠뷰(SSolView) 배너 광고 문의 · 솔루션 비제트"
+        }
+      ]
+    }
+  }
+}

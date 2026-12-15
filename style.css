@@ -1,0 +1,284 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  min-height: 50px;
+  overflow: hidden;
+  background: transparent;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.banner-root {
+  width: 320px;
+  height: 50px;
+  overflow: hidden;
+  position: relative;
+}
+
+.banner-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 320px;
+  height: 50px;
+  padding: 3px 7px 3px 4px;
+  border-radius: 6px;
+  text-decoration: none;
+  overflow: hidden;
+  transition: opacity 0.22s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+.banner-card.is-fading {
+  opacity: 0;
+}
+
+/* ===== 쿠팡 파트너스 카드 ===== */
+.banner-card--coupang {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid #dbe2ea;
+  color: #111827;
+}
+
+.banner-card--coupang:hover {
+  border-color: #2563eb;
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+}
+
+.banner-thumb-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.banner-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.banner-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.banner-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  line-height: 1;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 14px;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.badge--goldbox {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.badge--rocket {
+  background: #0074e9;
+  color: #ffffff;
+}
+
+.badge--best {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.badge--promo {
+  background: #38bdf8;
+  color: #082f49;
+}
+
+.meta-sub {
+  font-size: 10px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.banner-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.3px;
+}
+
+.banner-side {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+}
+
+.cta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: -0.2px;
+}
+
+.cta-pill--coupang {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.banner-card--coupang:hover .cta-pill--coupang {
+  background: #1d4ed8;
+}
+
+.ad-mark {
+  font-size: 8.5px;
+  font-weight: 600;
+  color: #94a3b8;
+  line-height: 1;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+/* ===== 자체 광고주 모집 카드 ===== */
+.banner-card--promo {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+  border: 1px solid #334155;
+  color: #f8fafc;
+}
+
+.banner-card--promo:hover {
+  border-color: #38bdf8;
+  background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+}
+
+.banner-card--promo .meta-sub {
+  color: #bae6fd;
+}
+
+.banner-card--promo .banner-title {
+  color: #ffffff;
+}
+
+.banner-card--promo .ad-mark {
+  color: #93c5fd;
+}
+
+.banner-promo-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: -0.5px;
+}
+
+.cta-pill--promo {
+  background: #38bdf8;
+  color: #082f49;
+}
+
+/* ===== 직거래 유료 스폰서 카드 ===== */
+.banner-card--sponsor {
+  padding: 0;
+  gap: 0;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+}
+
+.banner-sponsor-img {
+  width: 320px;
+  height: 50px;
+  object-fit: cover;
+  display: block;
+}
+
+.sponsor-ad-tag {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(15, 23, 42, 0.68);
+  color: #f8fafc;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ===== 하단 진행 바 ===== */
+.progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(148, 163, 184, 0.22);
+  pointer-events: none;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: #3b82f6;
+  transition: width 0.2s linear;
+}
+
+.banner-card--promo .progress-fill {
+  background: #38bdf8;
+}

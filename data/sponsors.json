@@ -1,0 +1,15 @@
+{
+  "_guide": "유료 직거래 스폰서 계약 시 아래 sponsors 배열에 항목을 추가하고 enabled를 true로 바꾸세요. apps에 ['ssolview']처럼 특정 앱만 지정하거나 ['all']로 전체 앱 송출할 수 있습니다. weight 100은 단독 노출, 50은 50% 지분 교차 노출입니다.",
+  "sponsors": [
+    {
+      "enabled": false,
+      "name": "샘플 스폰서",
+      "apps": ["ssolview"],
+      "image": "./assets/sponsors/sample-320x50.png",
+      "link": "https://solbz.co.kr/#contact",
+      "startDate": "2026-12-15",
+      "endDate": "2027-01-15",
+      "weight": 100
+    }
+  ]
+}

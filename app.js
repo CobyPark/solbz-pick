@@ -94,13 +94,7 @@
       promoMessages: [
         {
           badge: "광고주 모집",
-          sub: "솔루션 비제트",
-          title: "이 자리 광고주 모집 · 문의는 솔루션 비제트",
-        },
-        {
-          badge: "배너 제휴",
-          sub: "월정액 고정 노출",
-          title: "PC 유틸리티 사용자에게 브랜드를 알려보세요",
+          title: "이 자리 광고주 모집합니다. 문의는 솔루션 비제트",
         },
       ],
     };
@@ -327,35 +321,41 @@
             : [
                 {
                   badge: "광고주 모집",
-                  sub: "솔루션 비제트",
-                  title: "이 자리 광고주 모집 · 문의는 솔루션 비제트",
+                  title: "이 자리 광고주 모집합니다. 문의는 솔루션 비제트",
                 },
               ];
         const msg = messages[state.promoMessageIndex % messages.length];
         state.promoMessageIndex += 1;
 
         const inquiryHref = buildInquiryUrl(profile.inquiryUrl, state.appId);
+        const subHtml = msg.sub
+          ? '<span class="meta-sub">' + escapeHtml(msg.sub) + "</span>"
+          : "";
+
         rootEl.innerHTML =
           '<a id="banner-link" class="banner-card banner-card--promo" href="' +
           escapeHtml(inquiryHref) +
           '" target="_blank" rel="noopener noreferrer" title="솔루션 비제트 배너 광고 문의">' +
-          '<div class="banner-promo-icon" aria-hidden="true">BZ</div>' +
-          '<div class="banner-body">' +
+          '<div class="banner-body banner-body--promo">' +
           '<div class="banner-meta">' +
           '<span class="badge badge--promo">' +
           escapeHtml(msg.badge || "광고주 모집") +
           "</span>" +
-          '<span class="meta-sub">' +
-          escapeHtml(msg.sub || "솔루션 비제트") +
+          subHtml +
+          "</div>" +
+          '<div class="banner-title banner-title--promo">' +
+          escapeHtml(
+            msg.title || "이 자리 광고주 모집합니다. 문의는 솔루션 비제트"
+          ) +
+          "</div>" +
+          "</div>" +
+          '<div class="banner-side banner-side--promo">' +
+          '<span class="cta-pill cta-pill--promo">' +
+          "문의" +
+          '<svg class="cta-cursor-icon" viewBox="0 0 24 24" aria-hidden="true">' +
+          '<path d="M5 2L5 19L9.8 14.6L13.1 21.5L15.9 20.1L12.6 13.3L19 13.3Z" fill="#000000" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" />' +
+          "</svg>" +
           "</span>" +
-          "</div>" +
-          '<div class="banner-title">' +
-          escapeHtml(msg.title || "이 자리 광고주 모집 · 문의는 솔루션 비제트") +
-          "</div>" +
-          "</div>" +
-          '<div class="banner-side">' +
-          '<span class="cta-pill cta-pill--promo">문의 ›</span>' +
-          '<span class="ad-mark">SOLBZ</span>' +
           "</div>" +
           '<div class="progress-track" aria-hidden="true"><div id="progress-fill" class="progress-fill"></div></div>' +
           "</a>";
@@ -411,30 +411,26 @@
   function startTicker() {
     window.setInterval(function () {
       const now = Date.now();
-      const delta = now - state.lastTickAt;
+      const delta = Math.max(0, now - state.lastTickAt);
       state.lastTickAt = now;
 
-      if (state.isHovered || document.hidden) {
+      // 마우스 오버 시에만 롤링 일시정지 (최소화·백그라운드에서도 시간은 정상 진행)
+      if (state.isHovered) {
         return;
       }
 
-      state.slotElapsedMs += Math.min(delta, 1000);
+      state.slotElapsedMs += delta;
       const slotMs = state.slotSeconds * 1000;
 
       if (state.slotElapsedMs >= slotMs) {
-        state.totalSlot += 1;
-        state.slotElapsedMs = 0;
-        renderCurrentSlot(true);
+        const passedSlots = Math.floor(state.slotElapsedMs / slotMs);
+        state.totalSlot += passedSlots;
+        state.slotElapsedMs = state.slotElapsedMs % slotMs;
+        renderCurrentSlot(!document.hidden);
       } else {
         updateProgressBar();
       }
     }, TICK_MS);
-
-    document.addEventListener("visibilitychange", function () {
-      if (!document.hidden) {
-        state.lastTickAt = Date.now();
-      }
-    });
   }
 
   async function loadAllData() {

@@ -190,47 +190,66 @@ body {
 
 /* ===== 자체 광고주 모집 카드 ===== */
 .banner-card--promo {
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
-  border: 1px solid #334155;
+  padding: 3px 9px 3px 9px;
+  gap: 6px;
+  background: #0d1f3c;
+  border: 1px solid #1e3a5f;
   color: #f8fafc;
 }
 
 .banner-card--promo:hover {
+  background: #132a4f;
   border-color: #38bdf8;
-  background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
 }
 
-.banner-card--promo .meta-sub {
-  color: #bae6fd;
+.banner-body--promo {
+  gap: 3px;
 }
 
-.banner-card--promo .banner-title {
+.banner-title--promo {
+  font-size: 10.5px;
+  font-weight: 700;
   color: #ffffff;
+  letter-spacing: -0.55px;
+  line-height: 1.2;
 }
 
-.banner-card--promo .ad-mark {
-  color: #93c5fd;
-}
-
-.banner-promo-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 6px;
-  flex-shrink: 0;
-  background: rgba(56, 189, 248, 0.16);
-  border: 1px solid rgba(56, 189, 248, 0.45);
-  color: #7dd3fc;
-  font-size: 13px;
-  font-weight: 800;
-  display: flex;
+.banner-side--promo {
   align-items: center;
   justify-content: center;
-  letter-spacing: -0.5px;
+  align-self: center;
 }
 
 .cta-pill--promo {
+  position: relative;
+  height: 24px;
+  padding: 0 11px;
+  border-radius: 5px;
+  background: #f8fafc;
+  color: #0d1f3c;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+
+.banner-card--promo:hover .cta-pill--promo {
   background: #38bdf8;
   color: #082f49;
+}
+
+.cta-cursor-icon {
+  position: absolute;
+  right: -5px;
+  bottom: -6px;
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+  transition: transform 0.15s ease;
+}
+
+.banner-card--promo:hover .cta-cursor-icon {
+  transform: translate(-1px, -1px) scale(1.06);
 }
 
 /* ===== 직거래 유료 스폰서 카드 ===== */

@@ -254,18 +254,10 @@
       } else if (decision.type === "coupang") {
         const p = decision.data;
         const titleText = p.displayName || p.productName || "쿠팡 인기상품";
-        const isGoldbox = p.source === "goldbox";
-        const badgeClass = isGoldbox
-          ? "badge--goldbox"
-          : p.isRocket
-          ? "badge--rocket"
-          : "badge--best";
-        const badgeText = isGoldbox
-          ? "오늘특가"
-          : p.isRocket
-          ? "로켓배송"
-          : "인기베스트";
-        const subText = p.categoryLabel || "쿠팡 인기상품";
+        const isSpecial = p.source === "goldbox";
+        const specialBtnHtml = isSpecial
+          ? '<span class="cta-pill cta-pill--special">특가</span>'
+          : "";
         const fullTooltip = titleText + " — " + FTC_DISCLOSURE;
 
         rootEl.innerHTML =
@@ -283,23 +275,16 @@
           escapeHtml(titleText) +
           '" referrerpolicy="no-referrer" />' +
           "</div>" +
-          '<div class="banner-body">' +
-          '<div class="banner-meta">' +
-          '<span class="badge ' +
-          badgeClass +
-          '">' +
-          badgeText +
-          "</span>" +
-          '<span class="meta-sub">' +
-          escapeHtml(subText) +
-          "</span>" +
-          "</div>" +
-          '<div class="banner-title">' +
+          '<div class="banner-body banner-body--coupang">' +
+          '<div class="banner-title banner-title--coupang">' +
           escapeHtml(titleText) +
           "</div>" +
           "</div>" +
           '<div class="banner-side">' +
+          '<div class="cta-group">' +
+          specialBtnHtml +
           '<span class="cta-pill cta-pill--coupang">보기 ›</span>' +
+          "</div>" +
           '<span class="ad-mark" title="' +
           escapeHtml(FTC_DISCLOSURE) +
           '">AD · 파트너스</span>' +

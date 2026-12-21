@@ -1,4 +1,13 @@
 {
+  "coupangEnabled": true,
+  "supportedSizes": [
+    "320x50",
+    "320x100",
+    "468x60",
+    "728x90",
+    "300x250",
+    "160x600"
+  ],
   "rotation": {
     "slotSeconds": 20,
     "coupangSlots": 5,
@@ -7,6 +16,8 @@
   "apps": {
     "default": {
       "name": "솔루션 비제트",
+      "defaultSize": "320x50",
+      "coupangEnabled": true,
       "inquiryUrl": "https://solbz.co.kr/#contact",
       "preferredCategories": ["goldbox", "1016", "1012"],
       "promoMessages": [
@@ -18,6 +29,8 @@
     },
     "ssolview": {
       "name": "쏠뷰",
+      "defaultSize": "320x50",
+      "coupangEnabled": true,
       "inquiryUrl": "https://solbz.co.kr/#contact",
       "preferredCategories": ["goldbox", "1016", "1021"],
       "promoMessages": [

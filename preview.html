@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>SolBZ Pick — IAB 멀티 사이즈 배너 시안 미리보기</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 28px 24px 60px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .desc { font-size: 13px; color: #475569; margin-bottom: 24px; line-height: 1.6; }
+    .section {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 22px;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .section-title span { font-size: 12px; font-weight: 600; color: #64748b; }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: flex-start;
+    }
+    .item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .item-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .item-label code {
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    iframe {
+      border: 0;
+      display: block;
+      background: transparent;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>SolBZ Pick — IAB 국제표준 6종 배너 시안</h1>
+    <p class="desc">
+      방식 C(하이브리드) 적용 완료: <code>/사이즈/?app=앱ID</code> 및 <code>/?app=앱ID&amp;size=사이즈</code> 모두 지원하며, 기존 루트 <code>/?app=ssolview</code>도 <code>320×50</code>으로 그대로 유지됩니다.
+    </p>
+
+    <div class="section">
+      <div class="section-title">
+        1. 자체 광고주 모집 (스폰서 제안) 시안 — 6종
+        <span>암청 단색(#0d1f3c) · 검정 커서 문의 버튼</span>
+      </div>
+      <div class="grid">
+        <div class="item">
+          <div class="item-label">320×50 Mobile Banner <code>/320x50/?app=ssolview</code></div>
+          <iframe src="./320x50/?app=ssolview&mode=promo" width="320" height="50"></iframe>
+        </div>
+        <div class="item">
+          <div class="item-label">320×100 Large Mobile Banner <code>/320x100/?app=ssolview</code></div>
+          <iframe src="./320x100/?app=ssolview&mode=promo" width="320" height="100"></iframe>
+        </div>
+        <div class="item">
+          <div class="item-label">468×60 Full Banner <code>/468x60/?app=ssolview</code></div>
+          <iframe src="./468x60/?app=ssolview&mode=promo" width="468" height="60"></iframe>
+        </div>
+        <div class="item">
+          <div class="item-label">728×90 Leaderboard <code>/728x90/?app=ssolview</code></div>
+          <iframe src="./728x90/?app=ssolview&mode=promo" width="728" height="90"></iframe>
+        </div>
+        <div class="item">
+          <div class="item-label">300×250 Medium Rectangle <code>/300x250/?app=ssolview</code></div>
+          <iframe src="./300x250/?app=ssolview&mode=promo" width="300" height="250"></iframe>
+        </div>
+        <div class="item">
+          <div class="item-label">160×600 Wide Skyscraper <code>/160x600/?app=ssolview</code></div>
+          <iframe src="./160x600/?app=ssolview&mode=promo" width="160" height="600"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        2. 쿠팡 파트너스 배너 시안 — 6종 (실제 수집 데이터 연동)
+        <span>320×50 가독성 특화 유지 · 확장 5종 초창기 뱃지+카테고리 디자인 기반</span>
+      </div>
+      <div class="grid">
+        <div class="item">
+          <div class="item-label">320×50 Mobile Banner <code>/320x50/?app=ssolview</code></div>
+          <iframe src="./320x50/?app=ssolview&mode=coupang" width="320" height="50"></iframe>
+        </div>
+        <div class="item">
+          <div class="item-label">320×100 Large Mobile Banner <code>/320x100/?app=ssolview</code></div>
+          <iframe src="./320x100/?app=ssolview&mode=coupang" width="320" height="100"></iframe>
+        </div>
+        <div class="item">
+          <div class="item-label">468×60 Full Banner <code>/468x60/?app=ssolview</code></div>
+          <iframe src="./468x60/?app=ssolview&mode=coupang" width="468" height="60"></iframe>
+        </div>
+        <div class="item">
+          <div class="item-label">728×90 Leaderboard <code>/728x90/?app=ssolview</code></div>
+          <iframe src="./728x90/?app=ssolview&mode=coupang" width="728" height="90"></iframe>
+        </div>
+        <div class="item">
+          <div class="item-label">300×250 Medium Rectangle <code>/300x250/?app=ssolview</code></div>
+          <iframe src="./300x250/?app=ssolview&mode=coupang" width="300" height="250"></iframe>
+        </div>
+        <div class="item">
+          <div class="item-label">160×600 Wide Skyscraper <code>/160x600/?app=ssolview</code></div>
+          <iframe src="./160x600/?app=ssolview&mode=coupang" width="160" height="600"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -8,7 +8,6 @@ html,
 body {
   width: 100%;
   height: 100%;
-  min-height: 50px;
   overflow: hidden;
   background: transparent;
   font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -22,53 +21,152 @@ body {
   justify-content: center;
 }
 
+/* ===== IAB 규격별 루트 컨테이너 크기 ===== */
 .banner-root {
-  width: 320px;
-  height: 50px;
+  width: var(--banner-w, 320px);
+  height: var(--banner-h, 50px);
   overflow: hidden;
   position: relative;
 }
 
+body[data-size="320x50"]  { --banner-w: 320px; --banner-h: 50px; }
+body[data-size="320x100"] { --banner-w: 320px; --banner-h: 100px; }
+body[data-size="468x60"]  { --banner-w: 468px; --banner-h: 60px; }
+body[data-size="728x90"]  { --banner-w: 728px; --banner-h: 90px; }
+body[data-size="300x250"] { --banner-w: 300px; --banner-h: 250px; }
+body[data-size="160x600"] { --banner-w: 160px; --banner-h: 600px; }
+
+/* ===== 공통 카드 베이스 ===== */
 .banner-card {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
-  width: 320px;
-  height: 50px;
-  padding: 3px 7px 3px 4px;
+  width: 100%;
+  height: 100%;
   border-radius: 6px;
   text-decoration: none;
   overflow: hidden;
-  transition: opacity 0.22s ease, transform 0.15s ease, border-color 0.15s ease;
+  transition: opacity 0.22s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .banner-card.is-fading {
   opacity: 0;
 }
 
-/* ===== 쿠팡 파트너스 카드 ===== */
+/* ===== 공통 뱃지 · 버튼 · 마크 ===== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: 3px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.badge--goldbox {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.badge--rocket {
+  background: #0074e9;
+  color: #ffffff;
+}
+
+.badge--best {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.badge--promo {
+  background: #38bdf8;
+  color: #082f49;
+}
+
+.meta-sub {
+  font-size: 10.5px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.banner-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  line-height: 1;
+}
+
+.cta-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.cta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  letter-spacing: -0.2px;
+}
+
+.cta-pill--special {
+  padding: 0 6px;
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.cta-pill--coupang {
+  background: #2563eb;
+  color: #ffffff;
+  border-radius: 999px;
+}
+
+.banner-card--coupang:hover .cta-pill--coupang {
+  background: #1d4ed8;
+}
+
+.ad-mark {
+  font-size: 8.5px;
+  font-weight: 600;
+  color: #94a3b8;
+  line-height: 1;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   1. 쿠팡 파트너스 카드 (공통 + 사이즈별 레이아웃)
+   ========================================================= */
 .banner-card--coupang {
-  padding: 0 7px 0 0;
-  gap: 8px;
-  background: #ffffff;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
   border: 1px solid #dbe2ea;
   color: #111827;
 }
 
 .banner-card--coupang:hover {
   border-color: #2563eb;
-  background: #f8fbff;
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
 }
 
 .banner-thumb-wrap {
-  width: 48px;
-  height: 100%;
-  border-radius: 0;
   overflow: hidden;
   flex-shrink: 0;
   background: #f1f5f9;
-  border-right: 1px solid #e2e8f0;
+  border: 1px solid #e2e8f0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -87,73 +185,13 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 2px;
-}
-
-.banner-body--coupang {
-  padding: 2px 0;
-  gap: 0;
-}
-
-.banner-meta {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-  line-height: 1;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  height: 14px;
-  padding: 0 4px;
-  border-radius: 3px;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: -0.2px;
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-.badge--promo {
-  background: #38bdf8;
-  color: #082f49;
-}
-
-.meta-sub {
-  font-size: 10px;
-  color: #64748b;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .banner-title {
-  font-size: 11.5px;
   font-weight: 700;
   color: #0f172a;
-  line-height: 1.25;
-  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  letter-spacing: -0.3px;
-}
-
-.banner-title--coupang {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #0f172a;
-  line-height: 1.3;
-  letter-spacing: -0.35px;
-  white-space: normal;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
 }
 
 .banner-side {
@@ -165,53 +203,339 @@ body {
   gap: 3px;
 }
 
-.cta-group {
+/* --- 320x50 (가독성 특화 기존 유지) --- */
+.banner-card--coupang.size-320x50 {
+  padding: 0 7px 0 0;
+  gap: 8px;
+  background: #ffffff;
+}
+
+.banner-card--coupang.size-320x50:hover {
+  background: #f8fbff;
+}
+
+.size-320x50 .banner-thumb-wrap {
+  width: 48px;
+  height: 100%;
+  border-radius: 0;
+  border: 0;
+  border-right: 1px solid #e2e8f0;
+}
+
+.size-320x50 .banner-body--coupang {
+  padding: 2px 0;
+}
+
+.size-320x50 .banner-title--coupang {
+  font-size: 12.5px;
+  line-height: 1.3;
+  letter-spacing: -0.35px;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.size-320x50 .cta-pill--coupang {
+  border-radius: 5px;
+}
+
+/* --- 320x100 (Large Mobile Banner - 초창기 디자인 기반) --- */
+.banner-card--coupang.size-320x100 {
+  padding: 8px 10px 8px 8px;
+  gap: 10px;
+}
+
+.size-320x100 .banner-thumb-wrap {
+  width: 82px;
+  height: 82px;
+  border-radius: 6px;
+}
+
+.size-320x100 .banner-body--coupang {
+  height: 100%;
+  justify-content: space-between;
+  padding: 1px 0;
+  gap: 4px;
+}
+
+.size-320x100 .banner-title--coupang {
+  font-size: 12.5px;
+  line-height: 1.32;
+  letter-spacing: -0.35px;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.size-320x100 .banner-footer-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.size-320x100 .cta-pill--coupang {
+  height: 22px;
+  padding: 0 10px;
+  font-size: 10.5px;
+}
+
+/* --- 468x60 (Full Banner - 초창기 디자인 기반) --- */
+.banner-card--coupang.size-468x60 {
+  padding: 5px 10px 5px 6px;
+  gap: 10px;
+}
+
+.size-468x60 .banner-thumb-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 5px;
+}
+
+.size-468x60 .banner-body--coupang {
   gap: 3px;
 }
 
-.cta-pill {
-  display: inline-flex;
+.size-468x60 .banner-title--coupang {
+  font-size: 13px;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+}
+
+.size-468x60 .cta-pill--coupang {
+  height: 24px;
+  padding: 0 11px;
+  font-size: 11px;
+}
+
+/* --- 728x90 (Leaderboard - 초창기 디자인 기반) --- */
+.banner-card--coupang.size-728x90 {
+  padding: 8px 16px 8px 10px;
+  gap: 14px;
+}
+
+.size-728x90 .banner-thumb-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 6px;
+}
+
+.size-728x90 .banner-body--coupang {
+  gap: 5px;
+}
+
+.size-728x90 .badge {
+  height: 18px;
+  padding: 0 6px;
+  font-size: 10.5px;
+}
+
+.size-728x90 .meta-sub {
+  font-size: 11.5px;
+}
+
+.size-728x90 .banner-title--coupang {
+  font-size: 15.5px;
+  line-height: 1.3;
+  letter-spacing: -0.4px;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: keep-all;
+}
+
+.size-728x90 .banner-side {
+  gap: 5px;
+}
+
+.size-728x90 .cta-pill--coupang {
+  height: 30px;
+  padding: 0 16px;
+  font-size: 12px;
+}
+
+.size-728x90 .ad-mark {
+  font-size: 9.5px;
+}
+
+/* --- 300x250 (Medium Rectangle / MREC - 초창기 디자인 카드형) --- */
+.banner-card--coupang.size-300x250 {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  padding: 10px 12px 12px;
+  gap: 8px;
+}
+
+.size-300x250 .mrec-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.size-300x250 .mrec-thumb-wrap {
+  width: 100%;
+  height: 118px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  display: flex;
   align-items: center;
   justify-content: center;
-  height: 22px;
-  padding: 0 7px;
-  border-radius: 5px;
-  font-size: 10.5px;
-  font-weight: 800;
-  white-space: nowrap;
-  letter-spacing: -0.2px;
 }
 
-.cta-pill--special {
-  padding: 0 6px;
-  background: #dc2626;
-  color: #ffffff;
+.size-300x250 .mrec-thumb-wrap .banner-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
 }
 
-.cta-pill--coupang {
-  background: #2563eb;
-  color: #ffffff;
+.size-300x250 .banner-title--coupang {
+  font-size: 13.5px;
+  line-height: 1.35;
+  letter-spacing: -0.35px;
+  min-height: 36px;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
-.banner-card--coupang:hover .cta-pill--coupang {
-  background: #1d4ed8;
+.size-300x250 .mrec-cta {
+  width: 100%;
+  height: 32px;
+  border-radius: 6px;
+  font-size: 12px;
 }
 
-.ad-mark {
-  font-size: 8.5px;
-  font-weight: 600;
-  color: #94a3b8;
-  line-height: 1;
-  letter-spacing: -0.2px;
-  white-space: nowrap;
-}
-
-/* ===== 자체 광고주 모집 카드 ===== */
-.banner-card--promo {
-  padding: 3px 9px 3px 9px;
+/* --- 160x600 (Wide Skyscraper - 초창기 디자인 기반 3상품 세로 스택) --- */
+.banner-card--skyscraper {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  padding: 8px 7px 10px;
   gap: 6px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid #dbe2ea;
+  color: #111827;
+}
+
+.sky-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px 5px;
+  border-bottom: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.sky-header-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.3px;
+}
+
+.sky-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+
+.sky-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 7px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  text-decoration: none;
+  color: #0f172a;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  min-height: 0;
+}
+
+.sky-item:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.sky-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.sky-item-thumb {
+  width: 100%;
+  height: 76px;
+  border-radius: 4px;
+  background: #f8fafc;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sky-item-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 2px;
+  display: block;
+}
+
+.sky-item-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: keep-all;
+}
+
+.sky-item-cta {
+  width: 100%;
+  height: 22px;
+  border-radius: 999px;
+  font-size: 10px;
+}
+
+.sky-footer {
+  text-align: center;
+  font-size: 8.5px;
+  color: #94a3b8;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+
+/* =========================================================
+   2. 자체 광고주 모집 카드 (암청 단색 #0d1f3c + 검정 커서 버튼)
+   ========================================================= */
+.banner-card--promo {
   background: #0d1f3c;
   border: 1px solid #1e3a5f;
   color: #f8fafc;
@@ -222,18 +546,6 @@ body {
   border-color: #38bdf8;
 }
 
-.banner-body--promo {
-  gap: 3px;
-}
-
-.banner-title--promo {
-  font-size: 10.5px;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: -0.55px;
-  line-height: 1.2;
-}
-
 .banner-side--promo {
   align-items: center;
   justify-content: center;
@@ -242,12 +554,9 @@ body {
 
 .cta-pill--promo {
   position: relative;
-  height: 24px;
-  padding: 0 11px;
   border-radius: 5px;
   background: #f8fafc;
   color: #0d1f3c;
-  font-size: 10.5px;
   font-weight: 800;
   letter-spacing: -0.2px;
 }
@@ -272,7 +581,252 @@ body {
   transform: translate(-1px, -1px) scale(1.06);
 }
 
-/* ===== 직거래 유료 스폰서 카드 ===== */
+/* --- Promo 320x50 (기존 확정 디자인 유지) --- */
+.banner-card--promo.size-320x50 {
+  padding: 3px 9px;
+  gap: 6px;
+}
+
+.size-320x50 .badge--promo {
+  height: 14px;
+  padding: 0 4px;
+  font-size: 9px;
+}
+
+.size-320x50 .banner-body--promo {
+  gap: 3px;
+}
+
+.size-320x50 .banner-title--promo {
+  font-size: 10.5px;
+  color: #ffffff;
+  letter-spacing: -0.55px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.size-320x50 .cta-pill--promo {
+  height: 24px;
+  padding: 0 11px;
+  font-size: 10.5px;
+}
+
+/* --- Promo 320x100 --- */
+.banner-card--promo.size-320x100 {
+  padding: 12px 14px;
+  gap: 10px;
+}
+
+.size-320x100 .badge--promo {
+  height: 18px;
+  padding: 0 6px;
+  font-size: 10px;
+}
+
+.size-320x100 .banner-body--promo {
+  gap: 6px;
+}
+
+.size-320x100 .banner-title--promo {
+  font-size: 13.5px;
+  color: #ffffff;
+  line-height: 1.35;
+  letter-spacing: -0.4px;
+  white-space: normal;
+  word-break: keep-all;
+}
+
+.size-320x100 .cta-pill--promo {
+  height: 30px;
+  padding: 0 14px;
+  font-size: 12px;
+}
+
+.size-320x100 .cta-cursor-icon {
+  width: 17px;
+  height: 17px;
+  right: -6px;
+  bottom: -7px;
+}
+
+/* --- Promo 468x60 --- */
+.banner-card--promo.size-468x60 {
+  padding: 6px 14px;
+  gap: 12px;
+}
+
+.size-468x60 .badge--promo {
+  height: 16px;
+  padding: 0 6px;
+  font-size: 9.5px;
+}
+
+.size-468x60 .banner-body--promo {
+  gap: 4px;
+}
+
+.size-468x60 .banner-title--promo {
+  font-size: 13px;
+  color: #ffffff;
+  letter-spacing: -0.35px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.size-468x60 .cta-pill--promo {
+  height: 28px;
+  padding: 0 14px;
+  font-size: 11.5px;
+}
+
+.size-468x60 .cta-cursor-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* --- Promo 728x90 --- */
+.banner-card--promo.size-728x90 {
+  padding: 12px 22px;
+  gap: 18px;
+}
+
+.size-728x90 .badge--promo {
+  height: 20px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+.size-728x90 .banner-body--promo {
+  gap: 6px;
+}
+
+.size-728x90 .banner-title--promo {
+  font-size: 17px;
+  color: #ffffff;
+  letter-spacing: -0.45px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.size-728x90 .cta-pill--promo {
+  height: 36px;
+  padding: 0 20px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+
+.size-728x90 .cta-cursor-icon {
+  width: 19px;
+  height: 19px;
+  right: -7px;
+  bottom: -8px;
+}
+
+/* --- Promo 300x250 --- */
+.banner-card--promo.size-300x250 {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 22px 20px;
+  gap: 14px;
+}
+
+.size-300x250 .badge--promo {
+  height: 22px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+
+.size-300x250 .promo-headline {
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+  word-break: keep-all;
+}
+
+.size-300x250 .promo-subline {
+  font-size: 13px;
+  font-weight: 600;
+  color: #bae6fd;
+  letter-spacing: -0.3px;
+}
+
+.size-300x250 .cta-pill--promo {
+  height: 38px;
+  padding: 0 28px;
+  font-size: 13.5px;
+  border-radius: 6px;
+  margin-top: 4px;
+}
+
+.size-300x250 .cta-cursor-icon {
+  width: 20px;
+  height: 20px;
+  right: -7px;
+  bottom: -8px;
+}
+
+/* --- Promo 160x600 --- */
+.banner-card--promo.size-160x600 {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 14px;
+  gap: 20px;
+}
+
+.size-160x600 .badge--promo {
+  height: 22px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+
+.size-160x600 .promo-headline {
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.5;
+  letter-spacing: -0.5px;
+  word-break: keep-all;
+}
+
+.size-160x600 .promo-divider {
+  width: 36px;
+  height: 2px;
+  background: #38bdf8;
+  border-radius: 2px;
+}
+
+.size-160x600 .promo-subline {
+  font-size: 13px;
+  font-weight: 600;
+  color: #bae6fd;
+  line-height: 1.5;
+  letter-spacing: -0.3px;
+}
+
+.size-160x600 .cta-pill--promo {
+  height: 38px;
+  padding: 0 24px;
+  font-size: 13px;
+  border-radius: 6px;
+  margin-top: 6px;
+}
+
+.size-160x600 .cta-cursor-icon {
+  width: 20px;
+  height: 20px;
+  right: -7px;
+  bottom: -8px;
+}
+
+/* =========================================================
+   3. 직거래 유료 스폰서 카드 (사이즈별 자동 꽉 채움)
+   ========================================================= */
 .banner-card--sponsor {
   padding: 0;
   gap: 0;
@@ -281,8 +835,8 @@ body {
 }
 
 .banner-sponsor-img {
-  width: 320px;
-  height: 50px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   display: block;
 }
@@ -290,7 +844,7 @@ body {
 .sponsor-ad-tag {
   position: absolute;
   right: 4px;
-  bottom: 3px;
+  bottom: 4px;
   padding: 1px 4px;
   border-radius: 3px;
   background: rgba(15, 23, 42, 0.68);
@@ -300,7 +854,9 @@ body {
   line-height: 1.2;
 }
 
-/* ===== 하단 진행 바 ===== */
+/* =========================================================
+   4. 하단 진행 바
+   ========================================================= */
 .progress-track {
   position: absolute;
   left: 0;
@@ -309,6 +865,7 @@ body {
   height: 2px;
   background: rgba(148, 163, 184, 0.22);
   pointer-events: none;
+  z-index: 2;
 }
 
 .progress-fill {

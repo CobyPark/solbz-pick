@@ -29,8 +29,14 @@
     },
     "ssolview": {
       "name": "쏠뷰",
-      "defaultSize": "320x50",
+      "defaultSize": "468x60",
       "coupangEnabled": true,
+      "primarySlot": {
+        "enabled": true,
+        "url": "https://solbz.co.kr/468x60aa.html",
+        "durationSeconds": 60,
+        "cooldownHours": 24
+      },
       "inquiryUrl": "https://solbz.co.kr/#contact",
       "preferredCategories": ["goldbox", "1016", "1021"],
       "promoMessages": [

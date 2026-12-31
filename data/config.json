@@ -18,6 +18,13 @@
       "name": "솔루션 비제트",
       "defaultSize": "320x50",
       "coupangEnabled": true,
+      "adsjumbo": {
+        "enabled": false,
+        "appId": "",
+        "slots": 0,
+        "slotSeconds": 40,
+        "fallbackOnNoAd": false
+      },
       "inquiryUrl": "https://solbz.co.kr/#contact",
       "preferredCategories": ["goldbox", "1016", "1012"],
       "promoMessages": [
@@ -37,6 +44,13 @@
         "durationSeconds": 60,
         "cooldownHours": 24
       },
+      "adsjumbo": {
+        "enabled": true,
+        "appId": "bg9xw53cwth9",
+        "slots": 1,
+        "slotSeconds": 40,
+        "fallbackOnNoAd": false
+      },
       "inquiryUrl": "https://solbz.co.kr/#contact",
       "preferredCategories": ["goldbox", "1016", "1021"],
       "promoMessages": [
@@ -55,6 +69,13 @@
         "url": "https://solbz.co.kr/468x60aa.html",
         "durationSeconds": 60,
         "cooldownHours": 24
+      },
+      "adsjumbo": {
+        "enabled": false,
+        "appId": "",
+        "slots": 1,
+        "slotSeconds": 40,
+        "fallbackOnNoAd": false
       },
       "inquiryUrl": "https://solbz.co.kr/#contact",
       "preferredCategories": ["goldbox", "1016", "1021"],

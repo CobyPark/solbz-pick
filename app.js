@@ -10,6 +10,13 @@
     "160x600",
   ];
   const SUPPORTED_SIZE_SET = new Set(SUPPORTED_SIZES);
+  const ADSJUMBO_SUPPORTED_SIZES = new Set([
+    "320x50",
+    "468x60",
+    "728x90",
+    "300x250",
+    "160x600",
+  ]);
   const FTC_DISCLOSURE =
     "이 배너는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
   const DEFAULT_INQUIRY_URL = "https://solbz.co.kr/#contact";
@@ -37,6 +44,8 @@
     promoSlots: 1,
     totalSlot: 0,
     slotElapsedMs: 0,
+    currentSlotDurationMs: 20000,
+    currentDecisionType: "",
     isHovered: false,
     lastTickAt: Date.now(),
     promoMessageIndex: 0,
@@ -169,6 +178,25 @@
     return true;
   }
 
+  function getAdsJumboConfig() {
+    const apps = (state.config && state.config.apps) || {};
+    const ownProfile =
+      state.appId && apps[state.appId] ? apps[state.appId] : null;
+    const cfg = ownProfile && ownProfile.adsjumbo;
+    if (!cfg || cfg.enabled !== true) return null;
+    const appId = String(cfg.appId || "").trim();
+    if (!appId) return null;
+    const slots = Math.max(0, Number(cfg.slots) || 0);
+    if (slots < 1) return null;
+    if (!ADSJUMBO_SUPPORTED_SIZES.has(state.size)) return null;
+    return {
+      appId: appId,
+      slots: slots,
+      slotSeconds: Math.max(20, Number(cfg.slotSeconds) || 40),
+      fallbackOnNoAd: cfg.fallbackOnNoAd === true,
+    };
+  }
+
   function getSponsorImageForSize(item, size) {
     if (item && item.images && typeof item.images === "object") {
       if (item.images[size]) {
@@ -270,10 +298,14 @@
 
   function pickSlotDecision() {
     const healthyProducts = rankProductsForApp(state.products);
+    const ajConfig = getAdsJumboConfig();
 
-    // 시안/프리뷰용 강제 모드 (?mode=promo 또는 ?mode=coupang)
+    // 시안/프리뷰용 강제 모드 (?mode=promo, ?mode=coupang, ?mode=adsjumbo)
     if (state.forcedMode === "promo") {
       return { type: "promo" };
+    }
+    if (state.forcedMode === "adsjumbo" && ajConfig) {
+      return { type: "adsjumbo", config: ajConfig };
     }
     if (state.forcedMode === "coupang" && healthyProducts.length > 0) {
       return {
@@ -306,22 +338,31 @@
       }
     }
 
-    // 2) 쿠팡 OFF 상태이거나 상품이 없으면 자체 광고주 모집 배너 송출
-    if (!isCoupangEnabled() || healthyProducts.length === 0) {
+    const coupangActive = isCoupangEnabled() && healthyProducts.length > 0;
+    const coupangSlots = coupangActive ? state.coupangSlots : 0;
+    const ajSlots = ajConfig ? ajConfig.slots : 0;
+    const promoSlots = state.promoSlots;
+    const cycleLen = coupangSlots + ajSlots + promoSlots;
+
+    // 2) 활성 슬롯이 없으면 자체 광고주 모집 배너 송출
+    if (cycleLen <= 0) {
       return { type: "promo" };
     }
 
-    // 3) 기본 2분(120초) 시각 동기화 사이클: 쿠팡 5슬롯(100초) + 모집 1슬롯(20초)
-    const cycleLen = state.coupangSlots + state.promoSlots;
+    // 3) 통합 롤링 사이클: 쿠팡 → AdsJumbo(앱별 활성화 시) → 광고주 모집
     const slotInCycle = state.totalSlot % cycleLen;
 
-    if (slotInCycle < state.coupangSlots) {
+    if (slotInCycle < coupangSlots) {
       const cycleNum = Math.floor(state.totalSlot / cycleLen);
-      const productSlot = cycleNum * state.coupangSlots + slotInCycle;
+      const productSlot = cycleNum * coupangSlots + slotInCycle;
       return {
         type: "coupang",
         items: pickProductsForSlot(healthyProducts, productSlot),
       };
+    }
+
+    if (slotInCycle < coupangSlots + ajSlots && ajConfig) {
+      return { type: "adsjumbo", config: ajConfig };
     }
 
     return { type: "promo" };
@@ -684,8 +725,35 @@
     );
   }
 
+  function buildAdsJumboHtml(aj) {
+    const size = state.size;
+    const ver = Date.now();
+    const src =
+      "https://game.playjolt.com/?utm_source=" +
+      encodeURIComponent(size) +
+      "&ver=" +
+      ver +
+      "&type=b&mode=wpf&appid=" +
+      encodeURIComponent(aj.appId);
+    return (
+      '<div class="banner-card banner-card--network size-' +
+      size +
+      '">' +
+      '<iframe class="banner-network-frame" src="' +
+      escapeHtml(src) +
+      '" frameborder="0" scrolling="no" allowtransparency="true" title="Sponsored"></iframe>' +
+      '<div class="progress-track" aria-hidden="true"><div id="progress-fill" class="progress-fill"></div></div>' +
+      "</div>"
+    );
+  }
+
   function renderBanner(decision, animate) {
     const profile = getAppProfile();
+    state.currentDecisionType = decision.type;
+    state.currentSlotDurationMs =
+      (decision.type === "adsjumbo" && decision.config
+        ? decision.config.slotSeconds
+        : state.slotSeconds) * 1000;
 
     const applyDom = function () {
       if (decision.type === "sponsor") {
@@ -715,6 +783,8 @@
             renderCurrentSlot(false);
           });
         }
+      } else if (decision.type === "adsjumbo" && decision.config) {
+        rootEl.innerHTML = buildAdsJumboHtml(decision.config);
       } else if (decision.type === "coupang") {
         rootEl.innerHTML = buildCoupangHtml(decision.items);
         rootEl.querySelectorAll(".banner-thumb").forEach(function (img) {
@@ -750,10 +820,8 @@
   function updateProgressBar() {
     const fill = document.getElementById("progress-fill");
     if (!fill) return;
-    const ratio = Math.min(
-      100,
-      Math.max(0, (state.slotElapsedMs / (state.slotSeconds * 1000)) * 100)
-    );
+    const durationMs = Math.max(1000, state.currentSlotDurationMs || state.slotSeconds * 1000);
+    const ratio = Math.min(100, Math.max(0, (state.slotElapsedMs / durationMs) * 100));
     fill.style.width = ratio.toFixed(1) + "%";
   }
 
@@ -768,11 +836,35 @@
     });
   }
 
+  function bindAdsJumboMessage() {
+    window.addEventListener("message", function (event) {
+      const data = event && event.data;
+      if (!data || data.adsjumbo !== 1 || data.event !== "noad") return;
+      if (state.currentDecisionType !== "adsjumbo" || state.forcedMode === "adsjumbo") return;
+      const aj = getAdsJumboConfig();
+      if (!aj || !aj.fallbackOnNoAd) return;
+
+      const healthyProducts = rankProductsForApp(state.products);
+      state.slotElapsedMs = 0;
+      if (isCoupangEnabled() && healthyProducts.length > 0) {
+        renderBanner(
+          {
+            type: "coupang",
+            items: pickProductsForSlot(healthyProducts, state.totalSlot),
+          },
+          false
+        );
+      } else {
+        renderBanner({ type: "promo" }, false);
+      }
+    });
+  }
+
   function syncClockSlot() {
     const nowMs = Date.now();
     const slotMs = state.slotSeconds * 1000;
     state.totalSlot = Math.floor(nowMs / slotMs);
-    state.slotElapsedMs = nowMs % slotMs;
+    state.slotElapsedMs = 0;
     state.lastTickAt = nowMs;
   }
 
@@ -788,12 +880,11 @@
       }
 
       state.slotElapsedMs += delta;
-      const slotMs = state.slotSeconds * 1000;
+      const slotMs = Math.max(1000, state.currentSlotDurationMs || state.slotSeconds * 1000);
 
       if (state.slotElapsedMs >= slotMs) {
-        const passedSlots = Math.floor(state.slotElapsedMs / slotMs);
-        state.totalSlot += passedSlots;
-        state.slotElapsedMs = state.slotElapsedMs % slotMs;
+        state.totalSlot += 1;
+        state.slotElapsedMs = 0;
         renderCurrentSlot(!document.hidden);
       } else {
         updateProgressBar();
@@ -850,12 +941,17 @@
     state.size = resolveInitialSize();
 
     const modeParam = getQueryParam("mode").toLowerCase();
-    if (modeParam === "promo" || modeParam === "coupang") {
+    if (
+      modeParam === "promo" ||
+      modeParam === "coupang" ||
+      modeParam === "adsjumbo"
+    ) {
       state.forcedMode = modeParam;
     }
 
     document.body.setAttribute("data-size", state.size);
     bindHoverEvents();
+    bindAdsJumboMessage();
 
     await loadAllData();
     syncClockSlot();

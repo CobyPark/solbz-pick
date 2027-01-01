@@ -85,6 +85,33 @@
           "title": "이 자리 광고주 모집합니다. 문의는 솔루션 비제트"
         }
       ]
+    },
+    "ssolmedia": {
+      "name": "쏠미디",
+      "defaultSize": "468x60",
+      "coupangEnabled": true,
+      "primarySlot": {
+        "enabled": true,
+        "url": "https://solbz.co.kr/468x60aa.html",
+        "miniUrl": "https://solbz.co.kr/320x50aa.html",
+        "durationSeconds": 60,
+        "cooldownHours": 24
+      },
+      "adsjumbo": {
+        "enabled": false,
+        "appId": "",
+        "slots": 1,
+        "slotSeconds": 40,
+        "fallbackOnNoAd": false
+      },
+      "inquiryUrl": "https://solbz.co.kr/#contact",
+      "preferredCategories": ["goldbox", "1016", "1021"],
+      "promoMessages": [
+        {
+          "badge": "광고주 모집",
+          "title": "이 자리 광고주 모집합니다. 문의는 솔루션 비제트"
+        }
+      ]
     }
   }
 }
